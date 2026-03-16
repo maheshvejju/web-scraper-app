@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Scraper App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero-card">
+            <div class="hero-copy">
+                <p class="eyebrow">Simple Web Scraper</p>
+                <h1>Scrape a webpage and view the most useful content fast.</h1>
+                <p class="hero-text">
+                    Enter a website URL to extract the page title, H1 headings,
+                    the first five paragraphs, and the first ten links.
+                </p>
+            </div>
+
+            <form id="scrape-form" class="scrape-form">
+                <label for="url-input" class="field-label">Website URL</label>
+                <div class="input-row">
+                    <input
+                        id="url-input"
+                        name="url"
+                        type="url"
+                        inputmode="url"
+                        placeholder="https://example.com"
+                        autocomplete="url"
+                        required
+                    >
+                    <button id="scrape-button" type="submit">Scrape Website</button>
+                </div>
+                <p class="helper-text">Works on both desktop and mobile browsers.</p>
+            </form>
+        </section>
+
+        <section id="status-panel" class="status-panel" aria-live="polite">
+            <div id="loading-indicator" class="loading-indicator hidden">
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Scraping website...</span>
+            </div>
+            <p id="error-message" class="error-message hidden"></p>
+        </section>
+
+        <section class="results-wrapper">
+            <div class="results-header">
+                <h2>Scraped Results</h2>
+                <p>The results appear below in a scrollable card layout.</p>
+            </div>
+
+            <div id="results-grid" class="results-grid hidden">
+                <article class="result-card">
+                    <h3>Page Title</h3>
+                    <p id="page-title" class="single-value"></p>
+                </article>
+
+                <article class="result-card">
+                    <h3>H1 Headings</h3>
+                    <ul id="headings-list" class="content-list"></ul>
+                </article>
+
+                <article class="result-card">
+                    <h3>First 5 Paragraphs</h3>
+                    <div id="paragraphs-list" class="paragraph-list"></div>
+                </article>
+
+                <article class="result-card">
+                    <h3>First 10 Links</h3>
+                    <ul id="links-list" class="content-list links-list"></ul>
+                </article>
+            </div>
+
+            <div id="empty-state" class="empty-state">
+                <p>No results yet. Submit a URL to start scraping.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
